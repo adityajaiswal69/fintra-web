@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Fintra website
 
-## Getting Started
+Marketing site for a medium-frequency trading firm. Next.js 16 (App Router), React 19, Tailwind CSS 4, TypeScript.
 
-First, run the development server:
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| Command             | What it does                                   |
+| ------------------- | ---------------------------------------------- |
+| `npm run build`     | Production build                               |
+| `npm run lint`      | ESLint                                         |
+| `npm run typecheck` | TypeScript, no output                          |
+| `npm run art`       | Redraws the images in `public/images`          |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+src/
+  app/                 layout, page (calls every section in order), global styles, icons
+  content/             all copy and data: site, strategies, platform
+  components/
+    layout/            header, footer
+    sections/          one folder per page section
+      hero/ verbs/ strategies/ record/ platform/ lifecycle/ wealth/ contact/
+    animations/        our own: guilloche-field, engraved-image, heading, pressure-word
+    visuals/           the live product visual for each of the five systems
+    react-bits/        components copied from reactbits.dev, unmodified
+    ui/                button, logo, rosette mark
+  hooks/  lib/         shared helpers
+scripts/generate-art.mjs   draws the rosettes, the banyan and the share card
+```
 
-## Learn More
+To add a section: create `components/sections/<name>/<name>-section.tsx`, then add it to `app/page.tsx`.
 
-To learn more about Next.js, take a look at the following resources:
+## Before launch
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `src/content/site.ts`: replace the placeholder email, and confirm the ₹250 crore and 20+ years figures.
+- Set `NEXT_PUBLIC_SITE_URL` to the live address so share cards link correctly.
+- Have the footer disclaimer checked, and add any registration details the firm must show.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Credits
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+React Bits by David Haz, MIT + Commons Clause. See `src/components/react-bits/LICENSE.md`.

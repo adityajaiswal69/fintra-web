@@ -9,6 +9,9 @@ export const site = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
 };
 
+export const disclaimer =
+  "Trading and investing in securities carries market risk, including loss of capital. Nothing on this page is investment advice or an offer. Charts and figures inside the product visuals are simulated.";
+
 export const navigation = [
   { label: "Strategies", href: "#strategies" },
   { label: "Platform", href: "#platform" },

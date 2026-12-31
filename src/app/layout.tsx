@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Anek_Latin } from "next/font/google";
-import { SiteFooter } from "@/components/layout/site-footer";
-import { SiteHeader } from "@/components/layout/site-header";
+import { SampleSwitcher } from "@/components/layout/sample-switcher";
 import { site } from "@/content/site";
 import "./globals.css";
 
@@ -27,9 +26,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <a href="#main" className="sr-only z-50 bg-white px-4 py-2 text-plum focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
           Skip to content
         </a>
-        <SiteHeader />
-        <main id="main">{children}</main>
-        <SiteFooter />
+        {children}
+        <SampleSwitcher />
       </body>
     </html>
   );

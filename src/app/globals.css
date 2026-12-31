@@ -28,13 +28,35 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Each sample paints the page behind it, so overscroll matches. */
+body:has([data-sample="market-day"]) {
+  background: #0e1540;
+}
+body:has([data-sample="board"]) {
+  background: #ffcc00;
+}
+body:has([data-sample="layers"]) {
+  background: #ffffff;
+}
+
+@keyframes strip {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes drift {
+  to {
+    transform: translateX(-120px);
+  }
+}
+
 ::selection {
   background: var(--color-coral);
   color: var(--color-plum);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-coral);
+  outline: 2px solid var(--focus, var(--color-coral));
   outline-offset: 4px;
 }
 

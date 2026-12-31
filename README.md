@@ -2,6 +2,18 @@
 
 Marketing site for a medium-frequency trading firm. Next.js 16 (App Router), React 19, Tailwind CSS 4, TypeScript.
 
+## Four home page designs
+
+| Design        | Route                 | Look                                                            |
+| ------------- | --------------------- | --------------------------------------------------------------- |
+| Rosette       | `/`                   | Banknote line engraving, aubergine and coral                    |
+| Market day    | `/samples/market-day` | A Mumbai skyline that goes from morning to night as you scroll  |
+| Trading board | `/samples/board`      | Split-flap board and hard-edged tiles, yellow and black         |
+| Layers        | `/samples/layers`     | A 3D stack of the five systems, white, forest, lilac and peach  |
+
+The pill at the bottom of each page switches between them. To settle on one, move its sections into `app/(fintra)/page.tsx`,
+then delete `app/samples`, the unused folders in `components/samples`, and `<SampleSwitcher />` in `app/layout.tsx`.
+
 ## Run it
 
 ```bash
@@ -20,12 +32,15 @@ npm run dev        # http://localhost:3000
 
 ```
 src/
-  app/                 layout, page (calls every section in order), global styles, icons
-  content/             all copy and data: site, strategies, platform
+  app/                 root layout, global styles, icons
+    (fintra)/          the main home page (calls every section in order)
+    samples/           the three other designs, one page each
+  content/             all copy and data: site, strategies, platform, samples
   components/
-    layout/            header, footer
+    layout/            header, footer, sample switcher
     sections/          one folder per page section
       hero/ verbs/ strategies/ record/ platform/ lifecycle/ wealth/ contact/
+    samples/           sections for each other design: market-day/ board/ layers/
     animations/        our own: guilloche-field, engraved-image, heading, pressure-word
     visuals/           the live product visual for each of the five systems
     react-bits/        components copied from reactbits.dev, unmodified
@@ -34,7 +49,7 @@ src/
 scripts/generate-art.mjs   draws the rosettes, the banyan and the share card
 ```
 
-To add a section: create `components/sections/<name>/<name>-section.tsx`, then add it to `app/page.tsx`.
+To add a section: create `components/sections/<name>/<name>-section.tsx`, then add it to `app/(fintra)/page.tsx`.
 
 ## Before launch
 

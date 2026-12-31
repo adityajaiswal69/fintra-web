@@ -2,7 +2,7 @@
 
 Marketing site for a medium-frequency trading firm. Next.js 16 (App Router), React 19, Tailwind CSS 4, TypeScript.
 
-## Four home page designs
+## Five home page designs
 
 | Design        | Route                 | Look                                                            |
 | ------------- | --------------------- | --------------------------------------------------------------- |
@@ -10,6 +10,7 @@ Marketing site for a medium-frequency trading firm. Next.js 16 (App Router), Rea
 | Market day    | `/samples/market-day` | A Mumbai skyline that goes from morning to night as you scroll  |
 | Trading board | `/samples/board`      | Split-flap board and hard-edged tiles, yellow and black         |
 | Layers        | `/samples/layers`     | A 3D stack of the five systems, white, forest, lilac and peach  |
+| Horizon       | `/samples/horizon`    | Dawn horizon, a working chart desk and an isometric town        |
 
 The pill at the bottom of each page switches between them. To settle on one, move its sections into `app/(fintra)/page.tsx`,
 then delete `app/samples`, the unused folders in `components/samples`, and `<SampleSwitcher />` in `app/layout.tsx`.
@@ -34,13 +35,13 @@ npm run dev        # http://localhost:3000
 src/
   app/                 root layout, global styles, icons
     (fintra)/          the main home page (calls every section in order)
-    samples/           the three other designs, one page each
+    samples/           the four other designs, one page each
   content/             all copy and data: site, strategies, platform, samples
   components/
     layout/            header, footer, sample switcher
     sections/          one folder per page section
       hero/ verbs/ strategies/ record/ platform/ lifecycle/ wealth/ contact/
-    samples/           sections for each other design: market-day/ board/ layers/
+    samples/           sections for each other design: market-day/ board/ layers/ horizon/
     animations/        our own: guilloche-field, engraved-image, heading, pressure-word
     visuals/           the live product visual for each of the five systems
     react-bits/        components copied from reactbits.dev, unmodified
@@ -48,6 +49,9 @@ src/
   hooks/  lib/         shared helpers
 scripts/generate-art.mjs   draws the rosettes, the banyan and the share card
 ```
+
+Horizon takes its cues from the layout of tradingview.com and groww.in. All of its code, artwork, copy and prices are our own; no
+assets from either site are used. Its chart desk runs on simulated prices from `horizon/desk/market.ts`.
 
 To add a section: create `components/sections/<name>/<name>-section.tsx`, then add it to `app/(fintra)/page.tsx`.
 

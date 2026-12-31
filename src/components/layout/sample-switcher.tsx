@@ -28,7 +28,7 @@ export function SampleSwitcher() {
               className="size-5 shrink-0 rounded-full border border-black/20"
               style={{ background: `linear-gradient(135deg, ${sample.colors[0]} 50%, ${sample.colors[1]} 50%)` }}
             />
-            <span className={cn("whitespace-nowrap pr-1", current ? "inline" : "hidden md:inline")}>{sample.name}</span>
+            <span className={cn("whitespace-nowrap pr-1", current ? "max-[400px]:hidden" : "hidden md:inline")}>{sample.name}</span>
           </Link>
         );
       })}
